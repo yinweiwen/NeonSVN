@@ -1,0 +1,26 @@
+{
+  "name": "neonsvn",
+  "productName": "NeonSVN",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NeonSVN — 霓虹电玩风格的 macOS SVN 客户端（快速切换项目 / 动画 / 游戏化 / 提交忽略配置 / 历史 / 对比）",
+  "main": "src/main.js",
+  "scripts": {
+    "postinstall": "node build/prepare-pty.js",
+    "start": "electron .",
+    "unit": "node tests/unit.js",
+    "smoke": "electron tests/smoke.js",
+    "test": "node tests/unit.js && electron tests/smoke.js",
+    "icon": "electron build/icon.js",
+    "package": "bash build/package.sh"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "45.7.0"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0",
+    "node-pty": "1.1.0"
+  }
+}
